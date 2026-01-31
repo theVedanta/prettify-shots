@@ -1,10 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { cn } from "@/lib/utils";
-import {
-  type FitMode,
-  type TemplateConfig,
-} from "@/lib/studio/templates";
+import { type FitMode, type TemplateConfig } from "@/lib/studio/templates";
 
 export function TemplateMacBookMockup(props: {
   template: TemplateConfig;

@@ -42,7 +42,7 @@ export function PreviewPanel(props: {
           "group relative rounded-xl border border-dashed p-4 transition-colors",
           props.isDragActive
             ? "border-primary/60 bg-primary/5"
-            : "border-border/70 hover:border-border"
+            : "border-border/70 hover:border-border",
         )}
       >
         <div className="flex items-center justify-between gap-4">
@@ -71,9 +71,12 @@ export function PreviewPanel(props: {
           {!props.imageUrl ? (
             <div className="grid place-items-center rounded-lg bg-muted/30 py-20 text-center">
               <div className="max-w-sm">
-                <div className="text-sm font-medium">Paste or drop a screenshot</div>
+                <div className="text-sm font-medium">
+                  Paste or drop a screenshot
+                </div>
                 <div className="text-muted-foreground mt-2 text-xs">
-                  Tip: click “Upload” or press Cmd/Ctrl+V after copying an image.
+                  Tip: click “Upload” or press Cmd/Ctrl+V after copying an
+                  image.
                 </div>
               </div>
             </div>

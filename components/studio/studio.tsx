@@ -53,7 +53,7 @@ export function Studio() {
       if (!f) return;
       setImageFile(f);
     },
-    [setImageFile]
+    [setImageFile],
   );
 
   const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
@@ -63,7 +63,7 @@ export function Studio() {
   });
 
   usePasteImage(
-    React.useCallback((file: File) => setImageFile(file), [setImageFile])
+    React.useCallback((file: File) => setImageFile(file), [setImageFile]),
   );
 
   const canExport = Boolean(imageUrl) && !isExporting;
@@ -91,7 +91,13 @@ export function Studio() {
     } finally {
       setIsExporting(false);
     }
-  }, [fileName, imageUrl, outputScale, template.base.height, template.base.width]);
+  }, [
+    fileName,
+    imageUrl,
+    outputScale,
+    template.base.height,
+    template.base.width,
+  ]);
 
   return (
     <div className="grid gap-6 lg:grid-cols-[360px_1fr]">

@@ -9,7 +9,7 @@ export async function exportNodeAsPng(
     width: number;
     height: number;
     scale: number;
-  }
+  },
 ): Promise<void> {
   await waitUntilLoad(node);
 

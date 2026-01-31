@@ -29,7 +29,10 @@ function TemplateSelect(props: {
   return (
     <div className="grid gap-2">
       <Label>Template</Label>
-      <Select value={props.value} onValueChange={(v) => props.onChange(v as TemplateId)}>
+      <Select
+        value={props.value}
+        onValueChange={(v) => props.onChange(v as TemplateId)}
+      >
         <SelectTrigger className="w-full">
           <SelectValue placeholder="Pick a template" />
         </SelectTrigger>
@@ -52,7 +55,10 @@ function GradientSelect(props: {
   return (
     <div className="grid gap-2">
       <Label>Background</Label>
-      <Select value={props.value} onValueChange={(v) => props.onChange(v as GradientId)}>
+      <Select
+        value={props.value}
+        onValueChange={(v) => props.onChange(v as GradientId)}
+      >
         <SelectTrigger className="w-full">
           <SelectValue placeholder="Pick a background" />
         </SelectTrigger>
@@ -72,7 +78,10 @@ function FitSelect(props: { value: FitMode; onChange: (v: FitMode) => void }) {
   return (
     <div className="grid gap-2">
       <Label>Fit</Label>
-      <Select value={props.value} onValueChange={(v) => props.onChange(v as FitMode)}>
+      <Select
+        value={props.value}
+        onValueChange={(v) => props.onChange(v as FitMode)}
+      >
         <SelectTrigger className="w-full">
           <SelectValue />
         </SelectTrigger>
@@ -92,7 +101,10 @@ function ShadowSelect(props: {
   return (
     <div className="grid gap-2">
       <Label>Shadow</Label>
-      <Select value={props.value} onValueChange={(v) => props.onChange(v as ShadowPreset)}>
+      <Select
+        value={props.value}
+        onValueChange={(v) => props.onChange(v as ShadowPreset)}
+      >
         <SelectTrigger className="w-full">
           <SelectValue />
         </SelectTrigger>
@@ -113,7 +125,10 @@ function OutputScaleSelect(props: {
   return (
     <div className="grid gap-2">
       <Label>Export scale</Label>
-      <Select value={String(props.value)} onValueChange={(v) => props.onChange(Number(v) as 1 | 2 | 3)}>
+      <Select
+        value={String(props.value)}
+        onValueChange={(v) => props.onChange(Number(v) as 1 | 2 | 3)}
+      >
         <SelectTrigger className="w-full">
           <SelectValue />
         </SelectTrigger>
@@ -136,7 +151,10 @@ function NumberSelect(props: {
   return (
     <div className="grid gap-2">
       <Label>{props.label}</Label>
-      <Select value={String(props.value)} onValueChange={(v) => props.onChange(Number(v))}>
+      <Select
+        value={String(props.value)}
+        onValueChange={(v) => props.onChange(Number(v))}
+      >
         <SelectTrigger className="w-full">
           <SelectValue />
         </SelectTrigger>
@@ -191,21 +209,35 @@ export function ControlsPanel(props: {
             Paste (Cmd/Ctrl+V) or drop an image.
           </div>
         </div>
-        <Button size="sm" variant="secondary" onClick={props.onUploadClick} type="button">
+        <Button
+          size="sm"
+          variant="secondary"
+          onClick={props.onUploadClick}
+          type="button"
+        >
           Upload
         </Button>
       </div>
 
       <div className="mt-4 grid gap-4">
-        <TemplateSelect value={props.templateId} onChange={props.onTemplateIdChange} />
+        <TemplateSelect
+          value={props.templateId}
+          onChange={props.onTemplateIdChange}
+        />
 
         {props.showBackground && (
-          <GradientSelect value={props.gradientId} onChange={props.onGradientIdChange} />
+          <GradientSelect
+            value={props.gradientId}
+            onChange={props.onGradientIdChange}
+          />
         )}
 
         <div className="grid grid-cols-2 gap-3">
           <FitSelect value={props.fit} onChange={props.onFitChange} />
-          <OutputScaleSelect value={props.outputScale} onChange={props.onOutputScaleChange} />
+          <OutputScaleSelect
+            value={props.outputScale}
+            onChange={props.onOutputScaleChange}
+          />
         </div>
 
         <Separator />
@@ -230,10 +262,21 @@ export function ControlsPanel(props: {
         <Separator />
 
         <div className="flex items-center gap-2">
-          <Button className="flex-1" onClick={props.onDownload} disabled={!props.canExport} type="button">
+          <Button
+            className="flex-1 border border-primary"
+            onClick={props.onDownload}
+            disabled={!props.canExport}
+            type="button"
+          >
             {props.isExporting ? "Exporting…" : "Download PNG"}
           </Button>
-          <Button variant="secondary" onClick={props.onReset} disabled={props.isExporting} type="button">
+          <Button
+            variant="secondary"
+            className="border border-dashed border-primary text-primary"
+            onClick={props.onReset}
+            disabled={props.isExporting}
+            type="button"
+          >
             Reset
           </Button>
         </div>

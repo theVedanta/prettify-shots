@@ -10,7 +10,10 @@ export function CanvasBackground(props: { gradientId: GradientId }) {
 
   return (
     <>
-      <div className="absolute inset-0" style={{ backgroundImage: gradient.css }} />
+      <div
+        className="absolute inset-0"
+        style={{ backgroundImage: gradient.css }}
+      />
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.12] mix-blend-overlay"
         style={{ backgroundImage: `url(${NOISE_SVG})` }}

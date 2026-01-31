@@ -1,7 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { cn } from "@/lib/utils";
-import { shadowClass, type FitMode, type ShadowPreset } from "@/lib/studio/templates";
+import {
+  shadowClass,
+  type FitMode,
+  type ShadowPreset,
+} from "@/lib/studio/templates";
 
 export function TemplateGradientCard(props: {
   imageUrl: string;
@@ -18,7 +22,7 @@ export function TemplateGradientCard(props: {
       <div
         className={cn(
           "relative h-full w-full overflow-hidden bg-white/10 ring-1 ring-black/10",
-          shadowClass(props.shadow)
+          shadowClass(props.shadow),
         )}
         style={{ borderRadius: r + 18 }}
       >

@@ -72,7 +72,7 @@ export const Artboard = React.forwardRef<HTMLDivElement, ArtboardProps>(
         )}
       </div>
     );
-  }
+  },
 );
 
 Artboard.displayName = "Artboard";
