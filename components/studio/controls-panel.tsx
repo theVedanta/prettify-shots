@@ -16,6 +16,7 @@ import { Separator } from "@/components/ui/separator";
 import {
   GRADIENTS,
   TEMPLATES,
+  type CanvasMode,
   type FitMode,
   type GradientId,
   type ShadowPreset,
@@ -88,6 +89,54 @@ function FitSelect(props: { value: FitMode; onChange: (v: FitMode) => void }) {
         <SelectContent>
           <SelectItem value="cover">Cover</SelectItem>
           <SelectItem value="contain">Contain</SelectItem>
+        </SelectContent>
+      </Select>
+    </div>
+  );
+}
+
+function CanvasSelect(props: {
+  value: CanvasMode;
+  onChange: (v: CanvasMode) => void;
+  disabled?: boolean;
+}) {
+  return (
+    <div className="grid gap-2">
+      <Label>Canvas</Label>
+      <Select
+        value={props.value}
+        onValueChange={(v) => props.onChange(v as CanvasMode)}
+        disabled={props.disabled}
+      >
+        <SelectTrigger className="w-full">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="fixed">Fixed</SelectItem>
+          <SelectItem value="fit-to-image">Fit to image</SelectItem>
+        </SelectContent>
+      </Select>
+    </div>
+  );
+}
+
+function RepositionSelect(props: {
+  value: boolean;
+  onChange: (v: boolean) => void;
+}) {
+  return (
+    <div className="grid gap-2">
+      <Label>Reposition</Label>
+      <Select
+        value={props.value ? "on" : "off"}
+        onValueChange={(v) => props.onChange(v === "on")}
+      >
+        <SelectTrigger className="w-full">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="off">Off</SelectItem>
+          <SelectItem value="on">On</SelectItem>
         </SelectContent>
       </Select>
     </div>
@@ -175,7 +224,7 @@ export function ControlsPanel(props: {
   isExporting: boolean;
   fileName: string | null;
   onUploadClick: () => void;
-  onDownload: () => void;
+  onDownload: () => void | Promise<void>;
   onReset: () => void;
 
   templateId: TemplateId;
@@ -187,6 +236,13 @@ export function ControlsPanel(props: {
 
   fit: FitMode;
   onFitChange: (fit: FitMode) => void;
+
+  canvasMode: CanvasMode;
+  onCanvasModeChange: (mode: CanvasMode) => void;
+
+  repositionEnabled: boolean;
+  onRepositionEnabledChange: (enabled: boolean) => void;
+  onResetPosition: () => void;
 
   padding: number;
   onPaddingChange: (padding: number) => void;
@@ -200,6 +256,8 @@ export function ControlsPanel(props: {
   outputScale: 1 | 2 | 3;
   onOutputScaleChange: (scale: 1 | 2 | 3) => void;
 }) {
+  const canFitToImage = props.templateId !== "macbook";
+
   return (
     <Card className="p-4">
       <div className="flex items-start justify-between gap-3">
@@ -234,11 +292,34 @@ export function ControlsPanel(props: {
 
         <div className="grid grid-cols-2 gap-3">
           <FitSelect value={props.fit} onChange={props.onFitChange} />
+          <CanvasSelect
+            value={props.canvasMode}
+            onChange={props.onCanvasModeChange}
+            disabled={!canFitToImage}
+          />
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          <RepositionSelect
+            value={props.repositionEnabled}
+            onChange={props.onRepositionEnabledChange}
+          />
           <OutputScaleSelect
             value={props.outputScale}
             onChange={props.onOutputScaleChange}
           />
         </div>
+
+        {props.repositionEnabled && (
+          <Button
+            variant="secondary"
+            onClick={props.onResetPosition}
+            disabled={props.isExporting}
+            type="button"
+          >
+            Reset position
+          </Button>
+        )}
 
         <Separator />
 

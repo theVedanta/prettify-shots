@@ -2,6 +2,8 @@ export type TemplateId = "gradient" | "macos-window" | "macbook";
 
 export type FitMode = "cover" | "contain";
 
+export type CanvasMode = "fixed" | "fit-to-image";
+
 export type ShadowPreset = "soft" | "mid" | "strong";
 
 export type GradientId =

@@ -1,17 +1,20 @@
 /* eslint-disable @next/next/no-img-element */
 
-import { cn } from "@/lib/utils";
 import { type FitMode, type TemplateConfig } from "@/lib/studio/templates";
+import { PositionableImage } from "@/components/studio/renderers/positionable-image";
 
 export function TemplateMacBookMockup(props: {
   template: TemplateConfig;
   imageUrl: string;
   fit: FitMode;
+  repositionEnabled: boolean;
+  crop: { x: number; y: number };
+  zoom: number;
+  onCropChange: (crop: { x: number; y: number }) => void;
+  onZoomChange: (zoom: number) => void;
   padding: number;
   radius: number;
 }) {
-  const fitClass = props.fit === "cover" ? "object-cover" : "object-contain";
-
   return (
     <div className="absolute inset-0" style={{ padding: props.padding }}>
       <div className="relative h-full w-full">
@@ -26,10 +29,14 @@ export function TemplateMacBookMockup(props: {
               borderRadius: 14,
             }}
           >
-            <img
-              alt="Screenshot"
-              src={props.imageUrl}
-              className={cn("h-full w-full", fitClass)}
+            <PositionableImage
+              imageUrl={props.imageUrl}
+              fit={props.fit}
+              enabled={props.repositionEnabled}
+              crop={props.crop}
+              zoom={props.zoom}
+              onCropChange={props.onCropChange}
+              onZoomChange={props.onZoomChange}
             />
           </div>
         )}

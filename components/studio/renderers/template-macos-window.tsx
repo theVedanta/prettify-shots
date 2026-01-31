@@ -1,6 +1,5 @@
-/* eslint-disable @next/next/no-img-element */
-
 import { TrafficLights } from "@/components/studio/renderers/traffic-lights";
+import { PositionableImage } from "@/components/studio/renderers/positionable-image";
 import { cn } from "@/lib/utils";
 import {
   shadowClass,
@@ -11,11 +10,15 @@ import {
 export function TemplateMacOSWindow(props: {
   imageUrl: string;
   fit: FitMode;
+  repositionEnabled: boolean;
+  crop: { x: number; y: number };
+  zoom: number;
+  onCropChange: (crop: { x: number; y: number }) => void;
+  onZoomChange: (zoom: number) => void;
   padding: number;
   radius: number;
   shadow: ShadowPreset;
 }) {
-  const fitClass = props.fit === "cover" ? "object-cover" : "object-contain";
   const r = props.radius;
 
   return (
@@ -39,11 +42,15 @@ export function TemplateMacOSWindow(props: {
             className="relative h-full w-full overflow-hidden bg-black/25 ring-1 ring-white/10"
             style={{ borderRadius: r + 14 }}
           >
-            <img
-              alt="Screenshot"
-              src={props.imageUrl}
-              className={cn("absolute inset-0 h-full w-full", fitClass)}
-              style={{ borderRadius: r + 14 }}
+            <PositionableImage
+              imageUrl={props.imageUrl}
+              fit={props.fit}
+              enabled={props.repositionEnabled}
+              crop={props.crop}
+              zoom={props.zoom}
+              onCropChange={props.onCropChange}
+              onZoomChange={props.onZoomChange}
+              className="absolute inset-0"
             />
           </div>
         </div>

@@ -11,6 +11,13 @@ export function useElementSize<T extends HTMLElement>() {
     if (!el) return;
 
     const update = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (w && h) {
+        setSize({ width: w, height: h });
+        return;
+      }
+
       const rect = el.getBoundingClientRect();
       setSize({ width: rect.width, height: rect.height });
     };

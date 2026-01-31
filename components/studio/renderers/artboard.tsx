@@ -17,16 +17,40 @@ import type {
 export type ArtboardProps = {
   template: TemplateConfig;
   imageUrl: string;
+  width: number;
+  height: number;
   gradientId: GradientId;
   padding: number;
   radius: number;
   shadow: ShadowPreset;
   fit: FitMode;
+  repositionEnabled: boolean;
+  crop: { x: number; y: number };
+  zoom: number;
+  onCropChange: (crop: { x: number; y: number }) => void;
+  onZoomChange: (zoom: number) => void;
 };
 
 export const Artboard = React.forwardRef<HTMLDivElement, ArtboardProps>(
-  ({ template, imageUrl, gradientId, padding, radius, shadow, fit }, ref) => {
-    const base = template.base;
+  (
+    {
+      template,
+      imageUrl,
+      width,
+      height,
+      gradientId,
+      padding,
+      radius,
+      shadow,
+      fit,
+      repositionEnabled,
+      crop,
+      zoom,
+      onCropChange,
+      onZoomChange,
+    },
+    ref,
+  ) => {
     const pad = clamp(padding, 0, 240);
     const clampedRadius = clamp(radius, 0, 80);
 
@@ -35,8 +59,8 @@ export const Artboard = React.forwardRef<HTMLDivElement, ArtboardProps>(
         ref={ref}
         className="relative overflow-hidden"
         style={{
-          width: base.width,
-          height: base.height,
+          width,
+          height,
         }}
       >
         <CanvasBackground gradientId={gradientId} />
@@ -45,6 +69,11 @@ export const Artboard = React.forwardRef<HTMLDivElement, ArtboardProps>(
           <TemplateGradientCard
             imageUrl={imageUrl}
             fit={fit}
+            repositionEnabled={repositionEnabled}
+            crop={crop}
+            zoom={zoom}
+            onCropChange={onCropChange}
+            onZoomChange={onZoomChange}
             padding={pad}
             radius={clampedRadius}
             shadow={shadow}
@@ -55,6 +84,11 @@ export const Artboard = React.forwardRef<HTMLDivElement, ArtboardProps>(
           <TemplateMacOSWindow
             imageUrl={imageUrl}
             fit={fit}
+            repositionEnabled={repositionEnabled}
+            crop={crop}
+            zoom={zoom}
+            onCropChange={onCropChange}
+            onZoomChange={onZoomChange}
             padding={pad}
             radius={clampedRadius}
             shadow={shadow}
@@ -66,6 +100,11 @@ export const Artboard = React.forwardRef<HTMLDivElement, ArtboardProps>(
             template={template}
             imageUrl={imageUrl}
             fit={fit}
+            repositionEnabled={repositionEnabled}
+            crop={crop}
+            zoom={zoom}
+            onCropChange={onCropChange}
+            onZoomChange={onZoomChange}
             padding={pad}
             radius={clampedRadius}
           />

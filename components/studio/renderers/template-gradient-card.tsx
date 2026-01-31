@@ -1,20 +1,23 @@
-/* eslint-disable @next/next/no-img-element */
-
 import { cn } from "@/lib/utils";
 import {
   shadowClass,
   type FitMode,
   type ShadowPreset,
 } from "@/lib/studio/templates";
+import { PositionableImage } from "@/components/studio/renderers/positionable-image";
 
 export function TemplateGradientCard(props: {
   imageUrl: string;
   fit: FitMode;
+  repositionEnabled: boolean;
+  crop: { x: number; y: number };
+  zoom: number;
+  onCropChange: (crop: { x: number; y: number }) => void;
+  onZoomChange: (zoom: number) => void;
   padding: number;
   radius: number;
   shadow: ShadowPreset;
 }) {
-  const fitClass = props.fit === "cover" ? "object-cover" : "object-contain";
   const r = props.radius;
 
   return (
@@ -27,12 +30,20 @@ export function TemplateGradientCard(props: {
         style={{ borderRadius: r + 18 }}
       >
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))]" />
-        <img
-          alt="Screenshot"
-          src={props.imageUrl}
-          className={cn("absolute inset-0 h-full w-full", fitClass)}
+        <div
+          className="absolute inset-0 overflow-hidden"
           style={{ borderRadius: r + 18 }}
-        />
+        >
+          <PositionableImage
+            imageUrl={props.imageUrl}
+            fit={props.fit}
+            enabled={props.repositionEnabled}
+            crop={props.crop}
+            zoom={props.zoom}
+            onCropChange={props.onCropChange}
+            onZoomChange={props.onZoomChange}
+          />
+        </div>
         <div
           className="pointer-events-none absolute inset-0 ring-1 ring-white/20"
           style={{ borderRadius: r + 18 }}
